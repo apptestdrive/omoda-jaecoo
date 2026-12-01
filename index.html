@@ -6,14 +6,10 @@
     <title>OMODA & JAECOO Test Drive Booking</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        :root {
-            --primary: #1a2621; --accent: #00b900; --gold: #c5a059;
-            --new-red: #dc2626; --reev-blue: #0284c7; --bg: #f4f6f5;
-            --card: #ffffff; --text: #1f2937; --muted: #6b7280;
-        }
+        :root { --primary: #1a2621; --accent: #00b900; --gold: #c5a059; --new-red: #dc2626; --reev-blue: #0284c7; --bg: #f4f6f5; --card: #ffffff; --text: #1f2937; --muted: #6b7280; }
         * { box-sizing: border-box; font-family: 'Prompt', sans-serif; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-        body { background-color: var(--bg); color: var(--text); padding-bottom: 100px; }
-        .header { background: linear-gradient(135deg, #111916 0%, #24352e 100%); color: white; padding: 28px 20px; text-align: center; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        body { background-color: var(--bg); color: var(--text); padding-bottom: 80px; }
+        .header { background: linear-gradient(135deg, #111916 0%, #24352e 100%); color: white; padding: 28px 20px; text-align: center; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
         .header h1 { font-size: 20px; font-weight: 700; letter-spacing: 1.5px; color: var(--gold); }
         .header p { font-size: 13px; color: #d1d5db; margin-top: 4px; }
         .container { max-width: 480px; margin: -15px auto 0; padding: 0 16px; }
@@ -22,11 +18,11 @@
         .group-label { font-size: 12px; font-weight: 600; color: var(--muted); margin: 14px 0 8px 0; padding-bottom: 4px; border-bottom: 1px solid #f3f4f6; }
         .car-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
         .car-label { display: block; border: 2px solid #e5e7eb; border-radius: 12px; padding: 13px 14px; cursor: pointer; position: relative; background: #fff; }
-        input[type="radio"]:checked + .car-label { border-color: var(--primary); background-color: #f0f5f3; box-shadow: 0 2px 8px rgba(26, 38, 33, 0.12); }
+        input[type="radio"]:checked + .car-label { border-color: var(--primary); background-color: #f0f5f3; }
         .car-radio { display: none; }
         .car-name { font-weight: 600; font-size: 14px; color: var(--primary); padding-right: 75px; }
-        .car-spec { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
-        .badge { position: absolute; top: 12px; right: 12px; background: var(--gold); color: white; font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 500; }
+        .car-spec { font-size: 12px; color: var(--muted); margin-top: 4px; }
+        .badge { position: absolute; top: 12px; right: 12px; background: var(--gold); color: white; font-size: 10px; padding: 2px 8px; border-radius: 20px; }
         .badge.new { background: var(--new-red); }
         .badge.reev { background: var(--reev-blue); }
         .toggle-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
@@ -34,8 +30,8 @@
         input[type="radio"]:checked + .loc-label { border-color: var(--primary); background: var(--primary); color: white; }
         .form-group { margin-bottom: 14px; }
         label.input-title { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: #374151; }
-        input[type="text"], input[type="tel"], input[type="date"], select, textarea { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; outline: none; background: #fff; }
-        .btn-submit { width: 100%; padding: 16px; background-color: var(--accent); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(0, 185, 0, 0.25); }
+        input[type="text"], input[type="tel"], input[type="date"], select, textarea { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; background: #fff; }
+        .btn-submit { width: 100%; padding: 16px; background-color: var(--accent); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; }
         .note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 10px; }
     </style>
 </head>
@@ -149,10 +145,13 @@
             <button type="submit" class="btn-submit">ยืนยันการจองคิวผ่าน LINE</button>
             <div class="note">*ไม่มีค่าใช้จ่ายในการทดลองขับ เจ้าหน้าที่จะติดต่อกลับเพื่อยืนยันคิว</div>
         </form>
+            </div>
+            <button type="submit" class="btn-submit">ยืนยันการจองคิวผ่าน LINE</button>
+            <div class="note">*ไม่มีค่าใช้จ่ายในการทดลองขับ เจ้าหน้าที่จะติดต่อกลับเพื่อยืนยันคิว</div>
+        </form>
     </div>
     <script>
-        const YOUR_LINE_OA_ID = "@797zizkn";
-        const tomorrow = new Date();
+        var tomorrow = new Date();
         tomorrow.setDate(tomorrow.getDate() + 1);
         document.getElementById('bookingDate').valueAsDate = tomorrow;
         function toggleAddress(show) {
@@ -160,17 +159,17 @@
         }
         document.getElementById('bookingForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            const car = document.querySelector('input[name="carModel"]:checked').value;
-            const locType = document.querySelector('input[name="locType"]:checked').value;
-            const address = document.getElementById('address').value || 'ตามที่อยู่โชว์รูม';
-            const date = document.getElementById('bookingDate').value;
-            const time = document.getElementById('bookingTime').value;
-            const name = document.getElementById('customerName').value;
-            const phone = document.getElementById('customerPhone').value;
-            let message = `สวัสดีครับ สนใจจองคิวทดลองขับ OMODA & JAECOO\n------------------\n🚘 รุ่นรถ: ${car}\n📍 รูปแบบ: ${locType}\n`;
-            if(locType === 'ส่งรถให้ลองถึงหน้าบ้าน') { message += `🗺️ สถานที่: ${address}\n`; }
-            message += `📅 วันที่: ${date}\n⏰ เวลา: ${time}\n👤 ชื่อลูกค้า: ${name}\n📞 เบอร์โทร: ${phone}\n------------------\nรบกวนยืนยันคิวให้ด้วยครับ`;
-            window.location.href = `https://line.me{YOUR_LINE_OA_ID}/?${encodeURIComponent(message)}`;
+            var car = document.querySelector('input[name="carModel"]:checked').value;
+            var locType = document.querySelector('input[name="locType"]:checked').value;
+            var address = document.getElementById('address').value || 'ตามที่อยู่โชว์รูม';
+            var date = document.getElementById('bookingDate').value;
+            var time = document.getElementById('bookingTime').value;
+            var name = document.getElementById('customerName').value;
+            var phone = document.getElementById('customerPhone').value;
+            var msg = "สวัสดีครับ สนใจจองคิวทดลองขับ OMODA & JAECOO\n------------------\n🚘 รุ่นรถ: " + car + "\n📍 รูปแบบ: " + locType + "\n";
+            if(locType === 'ส่งรถให้ลองถึงหน้าบ้าน') { msg += "🗺️ สถานที่: " + address + "\n"; }
+            msg += "📅 วันที่: " + date + "\n⏰ เวลา: " + time + "\n👤 ชื่อลูกค้า: " + name + "\n📞 เบอร์โทร: " + phone + "\n------------------\nรบกวนยืนยันคิวให้ด้วยครับ";
+            window.location.href = "https://line.me?" + encodeURIComponent(msg);
         });
     </script>
 </body>
