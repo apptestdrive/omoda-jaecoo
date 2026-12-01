@@ -142,11 +142,7 @@
                     <input type="tel" id="customerPhone" placeholder="08X-XXX-XXXX" required>
                 </div>
             </div>
-            <button type="submit" class="btn-submit">ยืนยันการจองคิวผ่าน LINE</button>
-            <div class="note">*ไม่มีค่าใช้จ่ายในการทดลองขับ เจ้าหน้าที่จะติดต่อกลับเพื่อยืนยันคิว</div>
-        </form>
-            </div>
-            <button type="submit" class="btn-submit">ยืนยันการจองคิวผ่าน LINE</button>
+                        <button type="button" onclick="copyAndOpenLine()" class="btn-submit">ยืนยันการจองคิวผ่าน LINE</button>
             <div class="note">*ไม่มีค่าใช้จ่ายในการทดลองขับ เจ้าหน้าที่จะติดต่อกลับเพื่อยืนยันคิว</div>
         </form>
     </div>
@@ -154,23 +150,34 @@
         var tomorrow = new Date();
         tomorrow.setDate(tomorrow.getDate() + 1);
         document.getElementById('bookingDate').valueAsDate = tomorrow;
+
         function toggleAddress(show) {
             document.getElementById('addressBox').style.display = show ? 'block' : 'none';
         }
-        document.getElementById('bookingForm').addEventListener('submit', function(e) {
-            e.preventDefault();
+
+        function copyAndOpenLine() {
+            var name = document.getElementById('customerName').value;
+            var phone = document.getElementById('customerPhone').value;
+            if (!name || !phone) {
+                alert('กรุณากรอกชื่อและเบอร์โทรศัพท์ก่อนกดยืนยันครับ');
+                return;
+            }
             var car = document.querySelector('input[name="carModel"]:checked').value;
             var locType = document.querySelector('input[name="locType"]:checked').value;
             var address = document.getElementById('address').value || 'ตามที่อยู่โชว์รูม';
             var date = document.getElementById('bookingDate').value;
             var time = document.getElementById('bookingTime').value;
-            var name = document.getElementById('customerName').value;
-            var phone = document.getElementById('customerPhone').value;
+
             var msg = "สวัสดีครับ สนใจจองคิวทดลองขับ OMODA & JAECOO\n------------------\n🚘 รุ่นรถ: " + car + "\n📍 รูปแบบ: " + locType + "\n";
-            if(locType === 'ส่งรถให้ลองถึงหน้าบ้าน') { msg += "🗺️ สถานที่: " + address + "\n"; }
+            if (locType === 'ส่งรถให้ลองถึงหน้าบ้าน') { msg += "🗺️ สถานที่: " + address + "\n"; }
             msg += "📅 วันที่: " + date + "\n⏰ เวลา: " + time + "\n👤 ชื่อลูกค้า: " + name + "\n📞 เบอร์โทร: " + phone + "\n------------------\nรบกวนยืนยันคิวให้ด้วยครับ";
-            window.location.href = "https://line.me?" + encodeURIComponent(msg);
-        });
+
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(msg);
+            }
+            alert('✅ คัดลอกข้อมูลการจองเรียบร้อยแล้ว!\n\nกด "ตกลง" เพื่อเปิดแชท LINE ของเจ้าหน้าที่ แล้วกด "วาง (Paste)" ส่งข้อความได้เลยครับ');
+            window.location.href = "https://line.me";
+        }
     </script>
 </body>
 </html>
