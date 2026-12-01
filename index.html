@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMODA & JAECOO Test Drive Booking</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a2621; --accent: #00b900; --gold: #c5a059;
+            --new-red: #dc2626; --reev-blue: #0284c7; --bg: #f4f6f5;
+            --card: #ffffff; --text: #1f2937; --muted: #6b7280;
+        }
+        * { box-sizing: border-box; font-family: 'Prompt', sans-serif; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg); color: var(--text); padding-bottom: 100px; }
+        .header { background: linear-gradient(135deg, #111916 0%, #24352e 100%); color: white; padding: 28px 20px; text-align: center; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .header h1 { font-size: 20px; font-weight: 700; letter-spacing: 1.5px; color: var(--gold); }
+        .header p { font-size: 13px; color: #d1d5db; margin-top: 4px; }
+        .container { max-width: 480px; margin: -15px auto 0; padding: 0 16px; }
+        .card { background: var(--card); border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+        .section-title { font-size: 16px; font-weight: 600; margin-bottom: 12px; color: var(--primary); }
+        .group-label { font-size: 12px; font-weight: 600; color: var(--muted); margin: 14px 0 8px 0; padding-bottom: 4px; border-bottom: 1px solid #f3f4f6; }
+        .car-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        .car-label { display: block; border: 2px solid #e5e7eb; border-radius: 12px; padding: 13px 14px; cursor: pointer; position: relative; background: #fff; }
+        input[type="radio"]:checked + .car-label { border-color: var(--primary); background-color: #f0f5f3; box-shadow: 0 2px 8px rgba(26, 38, 33, 0.12); }
+        .car-radio { display: none; }
+        .car-name { font-weight: 600; font-size: 14px; color: var(--primary); padding-right: 75px; }
+        .car-spec { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+        .badge { position: absolute; top: 12px; right: 12px; background: var(--gold); color: white; font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 500; }
+        .badge.new { background: var(--new-red); }
+        .badge.reev { background: var(--reev-blue); }
+        .toggle-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+        .loc-label { display: block; padding: 12px; text-align: center; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 13px; font-weight: 500; cursor: pointer; }
+        input[type="radio"]:checked + .loc-label { border-color: var(--primary); background: var(--primary); color: white; }
+        .form-group { margin-bottom: 14px; }
+        label.input-title { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: #374151; }
+        input[type="text"], input[type="tel"], input[type="date"], select, textarea { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; outline: none; background: #fff; }
+        .btn-submit { width: 100%; padding: 16px; background-color: var(--accent); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(0, 185, 0, 0.25); }
+        .note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>OMODA & JAECOO</h1>
+        <p>ลงทะเบียนจองคิวทดลองขับและรับสิทธิ์จองรุ่นใหม่ (VIP)</p>
+    </div>
+    <div class="container">
+        <form id="bookingForm">
+            <div class="card">
+                <div class="section-title">1. เลือกรุ่นรถที่สนใจ</div>
+                <div class="group-label">🔥 รุ่นใหม่ล่าสุด (Motor Expo 2026)</div>
+                <div class="car-grid">
+                    <div>
+                        <input type="radio" name="carModel" id="car1" class="car-radio" value="OMODA 4 EV Long Range Urban (รุ่นใหม่)" checked>
+                        <label for="car1" class="car-label">
+                            <span class="badge new">เปิดตัวใหม่!</span>
+                            <div class="car-name">OMODA 4 EV Long Range Urban</div>
+                            <div class="car-spec">SUV ไฟฟ้า 100% ดีไซน์ Cyber Mecha รุ่นใหม่ล่าสุด</div>
+                        </label>
+                    </div>
+                </div>
+                <div class="group-label">⚡ กลุ่ม REEV (ไฟฟ้าปั่นไฟ วิ่งไกลไร้กังวล)</div>
+                <div class="car-grid">
+                    <div>
+                        <input type="radio" name="carModel" id="car2" class="car-radio" value="JAECOO 6T REEV 2WD MAX">
+                        <label for="car2" class="car-label">
+                            <span class="badge reev">REEV</span>
+                            <div class="car-name">JAECOO 6T REEV 2WD MAX</div>
+                            <div class="car-spec">ไฟฟ้าล้วน 190 กม. • วิ่งรวมสูงสุด 800 กม. (NEDC)</div>
+                        </label>
+                    </div>
+                    <div>
+                        <input type="radio" name="carModel" id="car3" class="car-radio" value="JAECOO 6T REEV 4WD ULTRA">
+                        <label for="car3" class="car-label">
+                            <span class="badge reev">REEV 4WD</span>
+                            <div class="car-name">JAECOO 6T REEV 4WD ULTRA</div>
+                            <div class="car-spec">ไฟฟ้าล้วน 160 กม. • วิ่งรวม 750 กม. • ขับเคลื่อน 4 ล้อ</div>
+                        </label>
+                    </div>
+                </div>
+                <div class="group-label">🔋 กลุ่ม EV (รถยนต์ไฟฟ้า 100%)</div>
+                <div class="car-grid">
+                    <div>
+                        <input type="radio" name="carModel" id="car4" class="car-radio" value="JAECOO 5 EV MAX+ / ULTRA">
+                        <label for="car4" class="car-label">
+                            <span class="badge">ยอดนิยม</span>
+                            <div class="car-name">JAECOO 5 EV (MAX+ / ULTRA)</div>
+                            <div class="car-spec">SUV ไฟฟ้า 100% วิ่งไกลสุด 480 กม. (NEDC)</div>
+                        </label>
+                    </div>
+                    <div>
+                        <input type="radio" name="carModel" id="car5" class="car-radio" value="JAECOO 6 EV / 6T EV">
+                        <label for="car5" class="car-label">
+                            <span class="badge" style="background:#1a2621;">Off-Road</span>
+                            <div class="car-name">JAECOO 6 EV / 6T EV</div>
+                            <div class="car-spec">SUV ไฟฟ้าสายลุย ทรงกล่อง One Box Style</div>
+                        </label>
+                    </div>
+                    <div>
+                        <input type="radio" name="carModel" id="car6" class="car-radio" value="OMODA C5 EV (MAX+ / ULTRA)">
+                        <label for="car6" class="car-label">
+                            <div class="car-name">OMODA C5 EV (MAX+ / ULTRA)</div>
+                            <div class="car-spec">ครอสโอเวอร์ไฟฟ้า 100% วิ่งไกลสุด 505 กม. (NEDC)</div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="section-title">2. รูปแบบและวันเวลาที่สะดวก</div>
+                <div class="toggle-group">
+                    <div>
+                        <input type="radio" name="locType" id="loc1" class="car-radio" value="ทดลองขับที่โชว์รูม" checked onchange="toggleAddress(false)">
+                        <label for="loc1" class="loc-label">🏢 ที่โชว์รูม</label>
+                    </div>
+                    <div>
+                        <input type="radio" name="locType" id="loc2" class="car-radio" value="ส่งรถให้ลองถึงหน้าบ้าน" onchange="toggleAddress(true)">
+                        <label for="loc2" class="loc-label">🏠 ส่งรถถึงหน้าบ้าน</label>
+                    </div>
+                </div>
+                <div class="form-group" id="addressBox" style="display: none;">
+                    <label class="input-title">ที่อยู่ หรือ จุดนัดพบ (เขต/จังหวัด)</label>
+                    <textarea id="address" rows="2" placeholder="ระบุหมู่บ้าน ซอย หรือสถานที่ใกล้เคียง..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="input-title">วันที่ต้องการนัดหมาย</label>
+                    <input type="date" id="bookingDate" required>
+                </div>
+                <div class="form-group">
+                    <label class="input-title">ช่วงเวลา</label>
+                    <select id="bookingTime" required>
+                        <option value="10:00 - 11:30 น.">10:00 - 11:30 น.</option>
+                        <option value="13:00 - 14:30 น.">13:00 - 14:30 น.</option>
+                        <option value="15:00 - 16:30 น.">15:00 - 16:30 น.</option>
+                        <option value="17:00 - 18:30 น.">17:00 - 18:30 น.</option>
+                    </select>
+                </div>
+            </div>
+            <div class="card">
+                <div class="section-title">3. ข้อมูลติดต่อกลับ</div>
+                <div class="form-group">
+                    <label class="input-title">ชื่อ - นามสกุล (หรือชื่อเล่น)</label>
+                    <input type="text" id="customerName" placeholder="เช่น คุณต้น" required>
+                </div>
+                <div class="form-group">
+                    <label class="input-title">เบอร์โทรศัพท์ติดต่อ</label>
+                    <input type="tel" id="customerPhone" placeholder="08X-XXX-XXXX" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-submit">ยืนยันการจองคิวผ่าน LINE</button>
+            <div class="note">*ไม่มีค่าใช้จ่ายในการทดลองขับ เจ้าหน้าที่จะติดต่อกลับเพื่อยืนยันคิว</div>
+        </form>
+    </div>
+    <script>
+        const YOUR_LINE_OA_ID = "@797zizkn";
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('bookingDate').valueAsDate = tomorrow;
+        function toggleAddress(show) {
+            document.getElementById('addressBox').style.display = show ? 'block' : 'none';
+        }
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const car = document.querySelector('input[name="carModel"]:checked').value;
+            const locType = document.querySelector('input[name="locType"]:checked').value;
+            const address = document.getElementById('address').value || 'ตามที่อยู่โชว์รูม';
+            const date = document.getElementById('bookingDate').value;
+            const time = document.getElementById('bookingTime').value;
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            let message = `สวัสดีครับ สนใจจองคิวทดลองขับ OMODA & JAECOO\n------------------\n🚘 รุ่นรถ: ${car}\n📍 รูปแบบ: ${locType}\n`;
+            if(locType === 'ส่งรถให้ลองถึงหน้าบ้าน') { message += `🗺️ สถานที่: ${address}\n`; }
+            message += `📅 วันที่: ${date}\n⏰ เวลา: ${time}\n👤 ชื่อลูกค้า: ${name}\n📞 เบอร์โทร: ${phone}\n------------------\nรบกวนยืนยันคิวให้ด้วยครับ`;
+            window.location.href = `https://line.me{YOUR_LINE_OA_ID}/?${encodeURIComponent(message)}`;
+        });
+    </script>
+</body>
+</html>
